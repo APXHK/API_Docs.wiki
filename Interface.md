@@ -8,7 +8,7 @@
 市场行情 | <a href="#所有symbol24小时行情">GET /api_market/getTradeLists</a> | 所有symbol24小时行情(请求需携带api_key)
 市场行情 | <a href="#单个symbol最新成交记录">GET /api_market/getLatestTradeByPair</a> | 单个symbol最新成交记录
 市场行情 | <a href="#批量获取单个symbol最近成交记录">GET /api_market/getDataOfTradesLatest</a> | 批量获取单个symbol最近成交记录
-市场行情 | <a href="#单个symbol市场深度行情">GET /api_market/market/depth</a> | 单个symbol市场深度行情
+市场行情 | <a href="#单个symbol市场深度行情-Order-book">GET /api_market/market/depth</a> | 单个symbol市场深度行情(Order book)
 市场行情 | <a href="#单个symbol买一卖一">GET /api_market/buyAndSellOnePrice</a> | 单个symbol买一卖一
 市场行情 | <a href="#单个symbol牌价信息">GET /api_market/getLatestPrice</a> | 单个symbol牌价信息
 用户订单信息 | <a href="#下单">POST /api_market/placeOrder</a> | 下单
@@ -29,9 +29,7 @@
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
-page | 是 | string | 页码 | | 1~10000
-size | 是 | string| 每页显示数量 | | 1~10000
-tokens | 是 | array| 币种数组 | | ["BTC","ETH"...]
+tokens | 是 | array| 币种数组，举例：["BTC","ETH"] | limit 20 | 
 
 **响应参数**
 
@@ -203,6 +201,8 @@ limit | 是 | string | 数量 | |
                     "market_as": "USDT",
                     "token": "BTC",
                     "token_as": "BTC",
+                    "sort": 0,
+                    "opening_time": null,
                     "amount": "3826.3038",
                     "max_price": "8002.4452",
                     "min_price": "5075.06",
@@ -225,6 +225,8 @@ limit | 是 | string | 数量 | |
                     "market_as": "USDT",
                     "token": "ETH",
                     "token_as": "ETH",
+                    "sort": 0,
+                    "opening_time": null,
                     "amount": "2.23",
                     "max_price": "272.37",
                     "min_price": "272.37",
@@ -249,6 +251,8 @@ limit | 是 | string | 数量 | |
                     "market_as": "ETH",
                     "token": "QTUM",
                     "token_as": "QTUM",
+                    "sort": 0,
+                    "opening_time": null,
                     "amount": "0",
                     "max_price": "0.0212",
                     "min_price": "0.0212",
@@ -274,6 +278,8 @@ limit | 是 | string | 数量 | |
                 "market_as": "ETH",
                 "token": "QTUM",
                 "token_as": "QTUM",
+                "sort": 0,
+                "opening_time": null,
                 "amount": "0",
                 "max_price": "0.0212",
                 "min_price": "0.0212",
@@ -296,6 +302,8 @@ limit | 是 | string | 数量 | |
                 "market_as": "USDT",
                 "token": "BTC",
                 "token_as": "BTC",
+                "sort": 0,
+                "opening_time": null,
                 "amount": "3826.3038",
                 "max_price": "8002.4452",
                 "min_price": "5075.06",
@@ -320,6 +328,8 @@ limit | 是 | string | 数量 | |
                 "market_as": "USDT",
                 "token": "ETH",
                 "token_as": "ETH",
+                "sort": 0,
+                "opening_time": null,
                 "amount": "2.23",
                 "max_price": "272.37",
                 "min_price": "272.37",
@@ -342,6 +352,8 @@ limit | 是 | string | 数量 | |
                 "market_as": "ETH",
                 "token": "ONT",
                 "token_as": "ONT",
+                "sort": 0,
+                "opening_time": null,
                 "amount": "4",
                 "max_price": "0.1442333",
                 "min_price": "0.1442333",
@@ -366,6 +378,8 @@ limit | 是 | string | 数量 | |
                 "market_as": "ETH",
                 "token": "QTUM",
                 "token_as": "QTUM",
+                "sort": 0,
+                "opening_time": null,
                 "amount": "0",
                 "max_price": "0.0212",
                 "min_price": "0.0212",
@@ -388,6 +402,8 @@ limit | 是 | string | 数量 | |
                 "market_as": "USDT",
                 "token": "BTC",
                 "token_as": "BTC",
+                "sort": 0,
+                "opening_time": null,
                 "amount": "3826.3038",
                 "max_price": "8002.4452",
                 "min_price": "5075.06",
@@ -423,6 +439,8 @@ limit | 是 | string | 数量 | |
                     "market_as": 市场展示名称,
                     "token": 币种,
                     "token_as": 币种展示名称,
+                    "sort": 排序,
+                    "opening_time": 开盘时间,
                     "amount": 交易量,
                     "max_price": 最高价,
                     "min_price": 最低价,
@@ -456,26 +474,31 @@ limit | 是 | string | 数量 | |
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
-market | 是 | string | 市场 | | 
-token | 是 | string | 币名 | | 
+market | 是 | string | 市场、例如：USDT | | 
+token | 是 | string | 币名、例如：ETH | | 
 
-**响应参数**
+**响应参数(默认100条)**
 
 ```
 [
     {
         "created_at": "2018-08-31 11:26:10",
-        "price": "1",
-        "amount": "0",
-        "volume": "0",
-        "dominance": "2"
+        "price":"1",
+        "amount":"0",
+        "volume":"0",
+        "dominance":2,
+        "trade_no":"2018080108323947697492867430",
+        "sorting":1564648359.14661
     },
     {
         "created_at": "2018-08-31 10:26:14",
-        "price": "1",
-        "amount": "1",
-        "volume": "1",
-        "dominance": "1"
+        "price":"1",
+        "amount":"1",
+        "volume":"1",
+        "dominance":1,
+        "trade_no":"2018080108320782283292865987",
+        "sorting":1564648327.585736
+        
     }
 ]
 ```
@@ -486,9 +509,11 @@ token | 是 | string | 币名 | |
     {
         "created_at": 创建时间,
         "price": 价格,
-        "amount": 交易币数额,
-        "volume": 市场币数额,
-        "dominance":主动成交方 1买方 2卖方
+        "amount": 成交额,
+        "volume": 成交量,
+        "dominance":主动成交方 1:买方 2:卖方,
+        "trade_no":单号,
+        "sorting":排序字段
     }
 ]
 ```
@@ -516,14 +541,14 @@ token | 是 | string | 币名 | |
             "created_at": "2018-08-31 10:26:14",
             "price": "1",
             "amount": "1",
-            "dominance": "1"
+            "dominance": 1
         },
         {
             "id": 2,
             "created_at": "2018-08-31 10:26:14",
             "price": "1",
             "amount": "1",
-            "dominance": "1"
+            "dominance": 1
         }
     ]
 }
@@ -541,15 +566,15 @@ token | 是 | string | 币名 | |
       }
    ]
 ```
-## <span id='depth'>单个symbol市场深度行情(停用)</span>
+## <span id='depth'>单个symbol市场深度行情 Order book</span>
 ### GET /api_market/market/depth
 
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
-market | 是 | string | 市场 | | 
-token | 是 | string | 币名 | | 
+market | 是 | string | 市场、例如：USDT | | 
+token | 是 | string | 币名、例如：ETH | | 
 
 **响应参数**
 
@@ -715,7 +740,7 @@ token | 是 | string | 币名 | |
 market_type | 是 | string | 市场类型 | | 1
 market | 是 | string | 市场 | | 
 token | 是 | string | 币名 | | 
-type | 是 | string | 买/卖 | | 1买 2卖 
+type | 是 | string | 买/卖(1为买，2为卖) | | 1 or 2 
 price | 是 | string | 价格 | | 
 amount | 是 | string | 数量 | | 
 
@@ -779,7 +804,7 @@ amount | 是 | string | 数量 | |
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
-data | 是 | array | 订单数组 | | 
+data | 是 | array | 订单数组 | | limit 20
 
 **响应参数**
 
@@ -954,7 +979,7 @@ arr_order_no | 是 | array | 状态 | |
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
-order_nos | 是 | json   | 订单单号 | | "[\"2018091315164516313901209422\",\"2018091315164516313901209422\"]"
+order_nos | 是 | json   | 订单单号，举例："[\"2018091315164516313901209422\",\"2018091315164516313901209422\"]" | | limit 20
 
 **响应参数**
 
@@ -972,7 +997,7 @@ order_nos | 是 | json   | 订单单号 | | "[\"2018091315164516313901209422\",\
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
-order_nos | 是 | json| 订单单号json | | "[\"2018091315164516313901209422\",\"2018091315164516313901209422\"]"
+order_nos | 是 | json| 单号，举例："[\"2018091315164516313901209422\",\"2018091315164516313901209422\"]" | | limit 20
 
 **响应参数**
 
